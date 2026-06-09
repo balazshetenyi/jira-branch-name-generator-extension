@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Jira Branch Name",
+  "version": "1.0.0",
+  "description": "Generate a git branch name from a Jira ticket",
+  "permissions": ["activeTab", "clipboardWrite"],
+  "host_permissions": [
+    "*://*.atlassian.net/browse/*",
+    "*://*.atlassian.net/jira/*",
+    "*://*/browse/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.atlassian.net/browse/*",
+        "*://*.atlassian.net/jira/*",
+        "*://*/browse/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "jira-branch-name@extension",
+      "strict_min_version": "109.0"
+    }
+  }
+}
