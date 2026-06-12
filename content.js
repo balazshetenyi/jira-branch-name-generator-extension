@@ -12,12 +12,12 @@ const TITLE_SELECTORS = [
 function getTicketId() {
   // Full ticket page: /browse/PROJ-123
   const browseMatch = window.location.pathname.match(/\/browse\/([A-Z][A-Z0-9]+-\d+)/i);
-  if (browseMatch) return browseMatch[1].toUpperCase();
+  if (browseMatch) return browseMatch[1].toLowerCase();
 
   // Board/backlog panel: ?selectedIssue=PROJ-123
   const selectedIssue = new URLSearchParams(window.location.search).get('selectedIssue');
   if (selectedIssue && /^[A-Z][A-Z0-9]+-\d+$/i.test(selectedIssue)) {
-    return selectedIssue.toUpperCase();
+    return selectedIssue.toLowerCase();
   }
 
   return null;
@@ -35,9 +35,9 @@ function slugify(text) {
   return text
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, '_')
-    .replace(/_+/g, '_')
-    .replace(/^_|_$/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
     .slice(0, 60);
 }
 
